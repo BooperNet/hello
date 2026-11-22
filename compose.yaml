@@ -1,0 +1,20 @@
+services:
+  hello:
+    build:
+      context: .
+      dockerfile: Containerfile
+    image: localhost/boopernet-hello:latest
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      tunnel:
+        aliases:
+          - hello
+
+networks:
+  tunnel:
+    external: true
+    name: boopernet-tunnel
