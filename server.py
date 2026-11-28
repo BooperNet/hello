@@ -1,4 +1,21 @@
+import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+DEFAULT_PORT = 8000
+
+
+def get_port(environ=None):
+    """Return the listen port from the PORT environment variable."""
+    value = (os.environ if environ is None else environ).get("PORT")
+    if not value:
+        return DEFAULT_PORT
+    try:
+        port = int(value)
+    except ValueError:
+        raise SystemExit(f"Invalid PORT: {value!r}")
+    if not 0 < port < 65536:
+        raise SystemExit(f"Invalid PORT: {value!r}")
+    return port
 
 
 class HelloHandler(BaseHTTPRequestHandler):
@@ -12,6 +29,7 @@ class HelloHandler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    server = ThreadingHTTPServer(("0.0.0.0", 8000), HelloHandler)
-    print("Hello server listening on port 8000")
+    port = get_port()
+    server = ThreadingHTTPServer(("0.0.0.0", port), HelloHandler)
+    print(f"Hello server listening on port {port}")
     server.serve_forever()
