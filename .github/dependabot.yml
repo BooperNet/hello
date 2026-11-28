@@ -1,0 +1,7 @@
+version: 2
+updates:
+  # Base image in the Containerfile.
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
