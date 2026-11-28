@@ -1,4 +1,4 @@
-FROM docker.io/library/python:3.13-alpine
+FROM docker.io/library/python:3.15-alpine
 
 WORKDIR /app
 COPY --chown=10001:10001 server.py /app/server.py
