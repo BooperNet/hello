@@ -14,3 +14,9 @@ podman compose up --build
 The shared network must exist first; see the Podman runtime instructions in
 the sibling `infra` repo. No host port is published. Stop the service with
 Ctrl+C.
+
+
+## Health check
+
+`GET /healthz` returns `200` with the body `ok` (`text/plain`). All other paths
+return the usual greeting.
