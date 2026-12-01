@@ -14,3 +14,12 @@ podman compose up --build
 The shared network must exist first; see the Podman runtime instructions in
 the sibling `infra` repo. No host port is published. Stop the service with
 Ctrl+C.
+
+## Tests and CI
+
+Run `python3 -m unittest -v`.
+
+Pull requests run the shared
+[container workflow](https://github.com/BooperNet/ci). It builds the image, runs
+the tests in it, and checks that the container starts and answers. Files in
+[`.github/CODEOWNERS`](.github/CODEOWNERS) are meant to need the owner's review.
