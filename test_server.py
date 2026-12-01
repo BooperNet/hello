@@ -42,6 +42,16 @@ class HelloTest(unittest.TestCase):
             self.assertEqual(headers, get_headers)
             self.assertEqual(response.read(), b"")
 
+    def test_version(self):
+        server = ThreadingHTTPServer(("127.0.0.1", 0), HelloHandler)
+        self.addCleanup(server.server_close)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.shutdown)
+        url = f"http://127.0.0.1:{server.server_port}/version"
+        with urlopen(url, timeout=5) as response:
+            self.assertEqual(response.status, 200)
+            self.assertEqual(response.read(), b"1\n")
+
 
 if __name__ == "__main__":
     unittest.main()
