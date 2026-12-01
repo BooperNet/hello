@@ -2,6 +2,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 
 class HelloHandler(BaseHTTPRequestHandler):
+    """Serve the hello greeting, /healthz and /version endpoints over HTTP."""
     def _respond(self, head_only=False):
         if self.path == "/version":
             body = b"1\n"
