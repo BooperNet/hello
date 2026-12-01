@@ -42,9 +42,6 @@ class HelloTest(unittest.TestCase):
             self.assertEqual(headers, get_headers)
             self.assertEqual(response.read(), b"")
 
-    def test_fails_on_purpose(self):
-        self.fail("on purpose")
-
 
 if __name__ == "__main__":
     unittest.main()
