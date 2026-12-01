@@ -14,3 +14,4 @@ podman compose up --build
 The shared network must exist first; see the Podman runtime instructions in
 the sibling `infra` repo. No host port is published. Stop the service with
 Ctrl+C.
+Rollout test: please close this PR.
