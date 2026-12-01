@@ -1,3 +1,5 @@
+"""Tests for the hello service."""
+
 import threading
 import unittest
 from http.server import ThreadingHTTPServer
