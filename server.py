@@ -5,6 +5,8 @@ class HelloHandler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/version":
             body = b"1\n"
+        elif self.path == "/healthz":
+            body = b"ok\n"
         else:
             body = b"Hello from BooperNet!\n"
         self.send_response(200)
