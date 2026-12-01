@@ -27,5 +27,5 @@ the tests in it, and checks that the container starts and answers. Files in
 ## Endpoints
 
 - `/` returns the greeting `Hello from BooperNet!`.
-- `/healthz` returns `ok`.
+- `/healthz` returns `ok`. It also supports `HEAD`.
 - `/version` returns `1`.
