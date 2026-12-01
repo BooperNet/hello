@@ -1,0 +1,21 @@
+import threading
+import unittest
+from http.server import ThreadingHTTPServer
+from urllib.request import urlopen
+
+from server import HelloHandler
+
+
+class HelloTest(unittest.TestCase):
+    def test_says_hello(self):
+        server = ThreadingHTTPServer(("127.0.0.1", 0), HelloHandler)
+        self.addCleanup(server.server_close)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.shutdown)
+        with urlopen(f"http://127.0.0.1:{server.server_port}/", timeout=5) as response:
+            self.assertEqual(response.status, 200)
+            self.assertEqual(response.read(), b"Hello from BooperNet!\n")
+
+
+if __name__ == "__main__":
+    unittest.main()
