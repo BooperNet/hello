@@ -9,6 +9,8 @@ from server import HelloHandler
 
 
 class HelloTest(unittest.TestCase):
+    """Tests for the hello HTTP server."""
+
     def test_says_hello(self):
         server = ThreadingHTTPServer(("127.0.0.1", 0), HelloHandler)
         self.addCleanup(server.server_close)
